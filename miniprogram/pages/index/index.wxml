@@ -1,29 +1,22 @@
-<!--index.wxml-->
-<view class="container">
-  <view class="title">快速了解云开发</view>
-  <view class="top_tip">免鉴权接口调用 免部署后台 高并发</view>
-  <view class="power" wx:key="title" wx:for="{{powerList}}" wx:for-item="power">
-    <view class="power_info" data-index="{{index}}" data-type="{{ power.type }}" bindtap="onClickPowerInfo">
-      <view class="power_info_text">
-        <view class="power_info_text_title">
-          {{power.title}}
-          <view class="power_info_text_tag" wx:if="{{power.tag}}">{{power.tag}}</view>
+<view class="page">
+  <view class="hero">
+    <view class="hero__badge">一云禾笛</view>
+    <view class="hero__title">把物品、预算和日期，整理成一套更清晰的生活记录</view>
+    <view class="hero__desc">当前首页仅展示核心模块，后续可继续扩展成完整的管理与记录系统。</view>
+  </view>
+
+  <view class="module-grid">
+    <view class="module-card module-card--{{module.theme}}" wx:for="{{modules}}" wx:key="name">
+      <view class="module-card__header">
+        <view>
+          <view class="module-card__name">{{module.name}}</view>
+          <view class="module-card__sub">{{module.desc}}</view>
         </view>
-        <view class="power_info_text_tip">{{power.tip}}</view>
+        <view class="module-card__icon">{{module.index}}</view>
       </view>
-      <image wx:if="{{!power.showItem && power.item.length}}" class="power_info_more" src="../../images/arrow.svg"></image>
-      <image wx:if="{{power.showItem && power.item.length}}" class="power_info_less" src="../../images/arrow.svg"></image>
-      <image wx:if="{{!power.item.length}}" class="power_item_icon" src="../../images/arrow.svg"></image>
-    </view>
-    <view wx:if="{{power.showItem}}">
-      <view wx:key="title" wx:for="{{power.item}}">
-        <view class="line"></view>
-        <view class="power_item" bindtap="jumpPage" data-type="{{ item.type }}" data-page="{{item.page}}">
-          <view class="power_item_title">{{item.title}}</view>
-          <image class="power_item_icon" src="../../images/arrow.svg"></image>
-        </view>
+      <view class="module-card__tags">
+        <text class="tag" wx:for="{{module.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
       </view>
     </view>
   </view>
-  <cloud-tip-modal showTipProps="{{showTip}}" title="{{title}}" content="{{content}}"></cloud-tip-modal>
 </view>
